@@ -115,6 +115,28 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .proj-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem;}
 .proj-tag{font-size:.7rem;font-family:'JetBrains Mono',monospace;padding:.2rem .6rem;border-radius:3px;background:var(--tag-bg);border:1px solid var(--border);color:var(--muted);}
 
+
+.projects-grid{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));}
+.proj-card{display:flex;flex-direction:column;}
+.proj-tags{margin-top:auto;padding-top:1.1rem;}
+.proj-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem;}
+.pf-btn{font:500 .8rem 'DM Sans',sans-serif;padding:.45rem 1rem;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;transition:all .2s;}
+.pf-btn:hover{border-color:var(--accent);color:var(--accent);}
+.pf-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.pf-btn:focus-visible,.proj-details summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+.proj-metric{display:flex;align-items:baseline;gap:.7rem;margin:.2rem 0 .9rem;padding-bottom:.9rem;border-bottom:1px solid var(--border);}
+.pm-num{font-family:'DM Serif Display',serif;font-size:2.9rem;line-height:1;color:var(--gold);}
+.pm-unit{font-size:.82rem;line-height:1.35;color:var(--text2);max-width:11rem;}
+.proj-sub{font-size:.76rem;color:var(--muted);margin-bottom:.8rem;}
+.proj-lead{font-size:.86rem;color:var(--text);line-height:1.6;}
+.proj-details{margin-top:.8rem;}
+.proj-details summary{cursor:pointer;list-style:none;font-size:.8rem;font-weight:500;color:var(--accent);display:inline-flex;align-items:center;gap:.4rem;}
+.proj-details summary::-webkit-details-marker{display:none;}
+.proj-details summary::after{content:'+';font-size:1rem;line-height:1;transition:transform .2s;}
+.proj-details[open] summary::after{content:'–';}
+.proj-details .proj-bullets{margin-top:.6rem;}
+@media(prefers-reduced-motion:reduce){.proj-card,.pf-btn{transition:none;}}
+
 /* CERTS */
 .certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem;}
 .cert-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.1rem 1.3rem;display:flex;align-items:flex-start;gap:1rem;transition:all .22s;cursor:default;}
@@ -339,85 +361,79 @@ footer strong{color:var(--accent);}
 <section class="page-section" id="projects">
   <div class="section-label">// Key Initiatives</div>
   <h2 class="section-title reveal">Projects</h2>
+  <div class="proj-filters reveal" role="group" aria-label="Filter projects"><button type="button" class="pf-btn active" data-filter="all" aria-pressed="true">All</button><button type="button" class="pf-btn" data-filter="migration" aria-pressed="false">Migration</button><button type="button" class="pf-btn" data-filter="modernization" aria-pressed="false">Modernization</button><button type="button" class="pf-btn" data-filter="greenfield" aria-pressed="false">Greenfield</button><button type="button" class="pf-btn" data-filter="remote" aria-pressed="false">Remote work</button></div>
   <div class="projects-grid">
-
-    <div class="proj-card reveal">
+    <article class="proj-card reveal" data-cat="migration">
       <div class="proj-badge">Mahendra Next Wealth IT · 2023</div>
-      <div class="proj-title">Organization Migration & Infrastructure Transformation</div>
-      <div class="proj-year">Jumio → MNW · 800 Users · 4-Hour Window</div>
-      <ul class="proj-bullets">
-        <li>Migrated 800 users to a new environment within a strict 4-hour window with minimal disruption.</li>
-        <li>Handled user accounts, emails, domain transition, AWS infrastructure & enterprise app setup end-to-end.</li>
-        <li>Led email infrastructure migration to new domain while maintaining communication continuity.</li>
-        <li>Performed testing, validation & post-migration support for stable business operations.</li>
-      </ul>
+      <div class="proj-metric"><span class="pm-num">800</span><span class="pm-unit">users migrated in a 4-hour cutover</span></div>
+      <h3 class="proj-title">Organization Migration & Infrastructure Transformation</h3>
+      <div class="proj-sub">Jumio → MNW</div>
+      <p class="proj-lead">Migrated 800 users to a new environment within a strict 4-hour window with minimal disruption.</p>
+      <details class="proj-details"><summary>View details</summary>
+        <ul class="proj-bullets"><li>Handled user accounts, emails, domain transition, AWS infrastructure & enterprise app setup end-to-end.</li><li>Led email infrastructure migration to new domain while maintaining communication continuity.</li><li>Performed testing, validation & post-migration support for stable business operations.</li></ul>
+      </details>
       <div class="proj-tags"><span class="proj-tag">AWS</span><span class="proj-tag">Domain Migration</span><span class="proj-tag">800 Users</span><span class="proj-tag">4-Hr SLA</span></div>
-    </div>
+    </article>
 
-    <div class="proj-card reveal">
+    <article class="proj-card reveal" data-cat="modernization">
       <div class="proj-badge">Mahendra Next Wealth IT · 2024</div>
-      <div class="proj-title">Firewall & Network Infrastructure Modernization</div>
-      <div class="proj-year">Cisco → Fortinet · Zero Downtime Migration</div>
-      <ul class="proj-bullets">
-        <li>Replaced legacy Cisco firewalls with Fortinet infrastructure with zero business downtime.</li>
-        <li>Migrated firewall policies, NAT rules, ISP settings & access configurations in a phased approach.</li>
-        <li>Configured redundant IPSEC VPN tunnels for improved network resilience and failover capability.</li>
-        <li>Performed post-migration monitoring to ensure stable and secure network operations.</li>
-      </ul>
+      <div class="proj-metric"><span class="pm-num">0</span><span class="pm-unit">business downtime during the switch</span></div>
+      <h3 class="proj-title">Firewall & Network Infrastructure Modernization</h3>
+      <div class="proj-sub">Cisco → Fortinet</div>
+      <p class="proj-lead">Replaced legacy Cisco firewalls with Fortinet infrastructure with zero business downtime.</p>
+      <details class="proj-details"><summary>View details</summary>
+        <ul class="proj-bullets"><li>Migrated firewall policies, NAT rules, ISP settings & access configurations in a phased approach.</li><li>Configured redundant IPSEC VPN tunnels for improved network resilience and failover capability.</li><li>Performed post-migration monitoring to ensure stable and secure network operations.</li></ul>
+      </details>
       <div class="proj-tags"><span class="proj-tag">Fortinet</span><span class="proj-tag">Cisco</span><span class="proj-tag">IPSEC VPN</span><span class="proj-tag">Zero Downtime</span></div>
-    </div>
+    </article>
 
-    <div class="proj-card reveal">
+    <article class="proj-card reveal" data-cat="greenfield">
       <div class="proj-badge">Mahendra Next Wealth IT · 2025</div>
-      <div class="proj-title">Greenfield IT Infrastructure Setup – Udaipur Site</div>
-      <div class="proj-year">New Corporate Site · 600 Users/Nodes</div>
-      <ul class="proj-bullets">
-        <li>Led complete IT setup of a new Udaipur corporate site from scratch for 600 users/nodes.</li>
-        <li>Deployed servers, firewalls, switches, domain services, CCTV & access control systems end-to-end.</li>
-        <li>Coordinated vendors & stakeholders to fulfill technical and infrastructure requirements on schedule.</li>
-        <li>Delivered a scalable, secure, high-availability environment compliant with all security standards.</li>
-      </ul>
+      <div class="proj-metric"><span class="pm-num">600</span><span class="pm-unit">users/nodes, built from scratch</span></div>
+      <h3 class="proj-title">Greenfield IT Infrastructure Setup – Udaipur Site</h3>
+      <div class="proj-sub">New corporate site · Udaipur</div>
+      <p class="proj-lead">Led complete IT setup of a new Udaipur corporate site from scratch for 600 users/nodes.</p>
+      <details class="proj-details"><summary>View details</summary>
+        <ul class="proj-bullets"><li>Deployed servers, firewalls, switches, domain services, CCTV & access control systems end-to-end.</li><li>Coordinated vendors & stakeholders to fulfill technical and infrastructure requirements on schedule.</li><li>Delivered a scalable, secure, high-availability environment compliant with all security standards.</li></ul>
+      </details>
       <div class="proj-tags"><span class="proj-tag">Greenfield</span><span class="proj-tag">600 Nodes</span><span class="proj-tag">Network Design</span><span class="proj-tag">CCTV & Access Control</span></div>
-    </div>
+    </article>
 
-    <div class="proj-card reveal">
+    <article class="proj-card reveal" data-cat="remote">
       <div class="proj-badge">Jumio Corporation · 2021</div>
-      <div class="proj-title">Enterprise WFH Enablement during COVID-19</div>
-      <div class="proj-year">2,000 Users · Secure Remote Transition</div>
-      <ul class="proj-bullets">
-        <li>Led transition of 2,000 users to a secure, scalable, compliance-driven WFH environment.</li>
-        <li>Ensured uninterrupted business operations through infrastructure planning & remote access enablement.</li>
-        <li>Enforced security policies, endpoint compliance & regulatory standards throughout the rollout.</li>
-      </ul>
+      <div class="proj-metric"><span class="pm-num">2,000</span><span class="pm-unit">users moved to secure remote work</span></div>
+      <h3 class="proj-title">Enterprise WFH Enablement during COVID-19</h3>
+      <div class="proj-sub">COVID-19 · Secure remote transition</div>
+      <p class="proj-lead">Led transition of 2,000 users to a secure, scalable, compliance-driven WFH environment.</p>
+      <details class="proj-details"><summary>View details</summary>
+        <ul class="proj-bullets"><li>Ensured uninterrupted business operations through infrastructure planning & remote access enablement.</li><li>Enforced security policies, endpoint compliance & regulatory standards throughout the rollout.</li></ul>
+      </details>
       <div class="proj-tags"><span class="proj-tag">WFH</span><span class="proj-tag">2,000 Users</span><span class="proj-tag">PCI-DSS</span><span class="proj-tag">Remote Access</span></div>
-    </div>
+    </article>
 
-    <div class="proj-card reveal">
+    <article class="proj-card reveal" data-cat="migration">
       <div class="proj-badge">Jumio Corporation · 2023</div>
-      <div class="proj-title">Large-Scale Site Relocation & Infrastructure Migration</div>
-      <div class="proj-year">40 Servers · 35 Devices · 600 Nodes</div>
-      <ul class="proj-bullets">
-        <li>Managed complete site relocation of 40 servers, 35 network devices & 600 end-user nodes.</li>
-        <li>Planned end-to-end infrastructure movement with minimal operational downtime.</li>
-        <li>Performed testing, validation & troubleshooting to ensure stable post-migration performance.</li>
-        <li>Coordinated with vendors & stakeholders to execute within planned timelines.</li>
-      </ul>
+      <div class="proj-metric"><span class="pm-num">600</span><span class="pm-unit">end-user nodes relocated</span></div>
+      <h3 class="proj-title">Large-Scale Site Relocation & Infrastructure Migration</h3>
+      <div class="proj-sub">40 servers · 35 network devices</div>
+      <p class="proj-lead">Managed complete site relocation of 40 servers, 35 network devices & 600 end-user nodes.</p>
+      <details class="proj-details"><summary>View details</summary>
+        <ul class="proj-bullets"><li>Planned end-to-end infrastructure movement with minimal operational downtime.</li><li>Performed testing, validation & troubleshooting to ensure stable post-migration performance.</li><li>Coordinated with vendors & stakeholders to execute within planned timelines.</li></ul>
+      </details>
       <div class="proj-tags"><span class="proj-tag">Site Migration</span><span class="proj-tag">40 Servers</span><span class="proj-tag">600 Nodes</span><span class="proj-tag">Zero Downtime</span></div>
-    </div>
+    </article>
 
-    <div class="proj-card reveal">
+    <article class="proj-card reveal" data-cat="greenfield">
       <div class="proj-badge">ITMantra TechIntellect · 2011–2013</div>
-      <div class="proj-title">New Cinema Site IT Infrastructure Deployment</div>
-      <div class="proj-year">INOX Leisure Ltd. · Udaipur · Jaipur · Kanpur · Odisha</div>
-      <ul class="proj-bullets">
-        <li>Led greenfield IT deployments for INOX Leisure across 4 multi-city cinema sites.</li>
-        <li>Deployed servers, 50+ desktops, network devices & firewall infrastructure per site.</li>
-        <li>Executed installation, configuration & testing for operational readiness before each launch.</li>
-        <li>Delivered scalable, secure IT environments supporting uninterrupted cinema operations.</li>
-      </ul>
+      <div class="proj-metric"><span class="pm-num">4</span><span class="pm-unit">cinema sites deployed across 4 cities</span></div>
+      <h3 class="proj-title">New Cinema Site IT Infrastructure Deployment</h3>
+      <div class="proj-sub">INOX Leisure · Udaipur · Jaipur · Kanpur · Odisha</div>
+      <p class="proj-lead">Led greenfield IT deployments for INOX Leisure across 4 multi-city cinema sites.</p>
+      <details class="proj-details"><summary>View details</summary>
+        <ul class="proj-bullets"><li>Deployed servers, 50+ desktops, network devices & firewall infrastructure per site.</li><li>Executed installation, configuration & testing for operational readiness before each launch.</li><li>Delivered scalable, secure IT environments supporting uninterrupted cinema operations.</li></ul>
+      </details>
       <div class="proj-tags"><span class="proj-tag">INOX Leisure</span><span class="proj-tag">Greenfield</span><span class="proj-tag">Multi-City</span><span class="proj-tag">50+ Desktops/Site</span></div>
-    </div>
-
+    </article>
   </div>
 </section>
 
@@ -502,6 +518,13 @@ glow.style.cssText='position:fixed;pointer-events:none;z-index:9999;width:380px;
 document.body.appendChild(glow);
 document.addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';glow.style.opacity='1';});
 document.addEventListener('mouseleave',()=>{glow.style.opacity='0';});
+
+// Project filters
+document.querySelectorAll('.pf-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.pf-btn').forEach(b=>{const on=b===btn;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);});
+  const f=btn.dataset.filter;
+  document.querySelectorAll('.proj-card').forEach(c=>{c.style.display=(f==='all'||c.dataset.cat===f)?'':'none';});
+}));
 </script>
 </body>
 </html>
